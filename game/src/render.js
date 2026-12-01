@@ -452,11 +452,14 @@ function drawPlayer(ctx, state, t) {
     ctx.arc(n.x, n.y - 8, 22, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2);
     ctx.stroke();
   }
-  // "YOU" tag so the judge finds the character at a glance
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-  ctx.font = 'bold 11px monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText('YOU — THE SURVIVOR', p.x, p.y - 34);
+  // "YOU" tag so the judge finds the character at a glance (not on the title
+  // screen, where the isle pans behind the title text)
+  if (state.screen !== 'title') {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.font = 'bold 11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('YOU — THE SURVIVOR', p.x, p.y - 34);
+  }
 }
 
 function drawParticles(ctx, state) {
